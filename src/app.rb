@@ -8,16 +8,19 @@ require_relative 'palindrome'
 configure do
   enable :cross_origin
   set :protection, except: :http_host
+  set :bind, '0.0.0.0'
+  set :port, 80
 end
 
 before do
-  response.headers['Access-Control-Allow-Origin'] = '*'
+  headers 'Access-Control-Allow-Origin' => '*'
 end
 
-
-set :bind, '0.0.0.0'
-set :port, 80
-
+options '*' do
+  headers 'Access-Control-Allow-Methods' => 'GET, POST, PUT, DELETE, OPTIONS',
+          'Access-Control-Allow-Headers' => 'Content-Type, Authorization, X-Requested-With'
+  status 200
+end
 # An entry point with information for the user to connect to the correct location
 get '/' do
   'Palindrome counter api endpoint. Access the endpoint by entering the URL /api/v1/count-palindrome/:text'
