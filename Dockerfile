@@ -11,4 +11,7 @@ COPY ./src/ ./src
 
 EXPOSE 80
 
+ENV RACK_ENV production
+
+
 CMD [ "ruby", "/app/src/app.rb" ]
