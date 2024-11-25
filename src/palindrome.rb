@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 def palindrome(word)
-  return true if (word == word.reverse) && !word.empty? && word.length >= 1
+  return true if (word == word.reverse) && !word.empty?
 
   false
 end
@@ -14,7 +14,7 @@ def count_palindrome(text)
   }
 
   unless text.ascii_only?
-    responce[:answer] = 'Responce contains non-ascii text'
+    responce[:message] = 'Responce contains non-ascii text'
     return responce
   end
 
@@ -36,5 +36,5 @@ def count_palindrome(text)
                          'Responce doesnt contain a palindrome'
                        end
 
-  responce.to_json
+  responce
 end
