@@ -58,5 +58,16 @@ class TestSpellChecker(unittest.TestCase):
         self.assertEqual(json_data["string"], "Responce contains empty text")
         self.assertEqual(json_data["answer"], 0)
 
+    def test_no_(self):
+        url = f"{test_url}/api/"
+        response = requests.get(url)
+
+        self.assertEqual(response.status_code, 404)
+
+        json_data = response.json()
+        
+        self.assertEqual(json_data["error"], True)
+        self.assertEqual(json_data["string"], "Bad Endpoint")
+        self.assertEqual(json_data["answer"], 0)
 if __name__ == "__main__":
     unittest.main()
