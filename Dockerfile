@@ -9,6 +9,6 @@ RUN bundle install
 
 COPY ./src/ ./src
 
-EXPOSE 5000
+EXPOSE 80
 
 CMD [ "ruby", "/app/src/app.rb" ]

@@ -14,14 +14,8 @@ before do
   response.headers['Access-Control-Allow-Origin'] = '*'
 end
 
-options '*' do
-  response.headers['Access-Control-Allow-Methods'] = 'GET, POST, PUT, DELETE, OPTIONS'
-  response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, X-Requested-With'
-  200
-end
-
 set :bind, '0.0.0.0'
-set :port, 5000
+set :port, 80
 
 # An entry point with information for the user to connect to the correct location
 get '/' do
