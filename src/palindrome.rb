@@ -5,4 +5,5 @@ def count_palindrome(text)
         answer: 0
     }
 
-    responce.json
+    responce.to_json
+end

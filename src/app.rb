@@ -12,4 +12,5 @@ end
 get '/api/v1/count-palindrome/*' do
   text = prams[:splat].first.to_s
   content_type :json
-  
+  count_palindrone(text)
+end
