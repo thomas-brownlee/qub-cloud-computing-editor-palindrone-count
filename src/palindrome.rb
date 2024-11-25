@@ -13,6 +13,11 @@ def count_palindrome(text)
     answer: 0
   }
 
+  unless text.ascii_only?
+    responce[:answer] = 'Responce contains non-ascii text'
+    return responce
+  end
+
   responce[:error] = false
 
   words = text.split(/\W+/)
