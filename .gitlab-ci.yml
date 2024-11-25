@@ -61,10 +61,7 @@ integration-test:
     JOB_VAR_TEST_URL: "http://palidrone-counter:5000"
     JOB_VAR_INT_TEST_FOLDER: "$CI_PROJECT_DIR/int_tests"
   before_script:
-    - curl -i http://palidrone-counter:5000/
-    - curl -i http://palidrone-counter:5000/api/v1/count-palindrome/
-    - docker logs $(docker ps -q --filter "ancestor=$PIPE_VAR_TEST_IMAGE")
-    - pip install -r $JOB_VAR_INT_TEST_FOLDER/requirements.txt
+   - pip install -r $JOB_VAR_INT_TEST_FOLDER/requirements.txt
   script:
     - python -m unittest $JOB_VAR_INT_TEST_FOLDER/test_service.py
 
