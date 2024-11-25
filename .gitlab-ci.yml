@@ -1,6 +1,7 @@
 stages:
   - code-quality
   - docker-build
+  - testing
   - docker-deploy
 
 # Using the prefix PIPE_VAR to denote the variable is made in the pipeline 
@@ -41,7 +42,13 @@ docker-build:
   tags: 
     - dockerindocker
  
-
+# Job runs unit testing
+unit-test:
+  stage: testing
+  image: $PIPE_VAR_TEST_IMAGE
+  script:
+    - ruby test_my_function.rb
+  allow_failure: false
 
 # Deploys Develop image to allow for development of the image
 docker-develop-deploy:
