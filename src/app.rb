@@ -12,11 +12,11 @@ get '/' do
   'Palindrome counter api endpoint. Access the endpoint by entering the URL /api/v1/count-palindrome/:text'
 end
 
-# This endpoint is to return the value from the function count_palindrone
+# This endpoint is to return the value from the function count_palindrome
 get '/api/v1/count-palindrome/*' do
-  text = prams[:splat].first.to_s
+  text = params[:splat].first.to_s
   content_type :json
-  count_palindrone(text)
+  count_palindrome(text).to_json
 end
 
 # This endpoint is to return a message for it being a bad endpoint
