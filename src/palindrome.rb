@@ -23,7 +23,6 @@ def count_palindrome(text)
     return responce
   end
 
-
   responce[:error] = false
 
   words = text.split(/\W+/)
