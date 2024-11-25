@@ -8,3 +8,8 @@ set :port, 5000
 get '/' do
   "Hello World"
 end
+
+get '/api/v1/count-palindrome/*' do
+  text = prams[:splat].first.to_s
+  content_type :json
+  
