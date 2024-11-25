@@ -1,3 +1,14 @@
 # Use Rust image as a build stage
-FROM ruby:slim-bullseye
+FROM ruby:3.2
 
+WORKDIR /app
+
+COPY Gemfile ./
+
+RUN bundle install
+
+COPY ./src/ ./src
+
+EXPOSE 5000
+
+CMD [ "ruby", "/app/src/app.rb" ]
