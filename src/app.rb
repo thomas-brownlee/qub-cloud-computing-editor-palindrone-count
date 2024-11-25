@@ -19,8 +19,8 @@ get '/api/v1/count-palindrome/*' do
   count_palindrome(text).to_json
 end
 
-# This endpoint is to return a message for it being a bad endpoint
+# This endpoint is to return a message string for it being a bad endpoint
 not_found do
   content_type :json
-  { error: true, message: 'Bad Endpoint', answer: 0 }.to_json
+  { error: true, string: 'Bad Endpoint', answer: 0 }.to_json
 end

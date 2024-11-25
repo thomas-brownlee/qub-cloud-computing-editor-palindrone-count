@@ -9,17 +9,17 @@ end
 def count_palindrome(text)
   responce = {
     error: true,
-    message: 'Responce is not populated',
+    string: 'Responce is not populated',
     answer: 0
   }
 
   unless text.ascii_only?
-    responce[:message] = 'Responce contains non-ascii text'
+    responce[:string] = 'Responce contains non-ascii text'
     return responce
   end
 
   if text.empty?
-    responce[:message] = 'Responce contains empty text'
+    responce[:string] = 'Responce contains empty text'
     return responce
   end
 
@@ -30,7 +30,7 @@ def count_palindrome(text)
     responce[:answer] += 1 if palindrome(word)
   end
 
-  responce[:message] = if responce[:answer] >= 1
+  responce[:string] = if responce[:answer] >= 1
                          'Responce contains palindromes'
                        else
                          'Responce doesnt contain a palindrome'
