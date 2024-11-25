@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'sinatra'
 require 'json'
 require_relative 'palindrome'
@@ -7,7 +9,7 @@ set :port, 5000
 
 # An entry point with information for the user to connect to the correct location
 get '/' do
-  "Palindrone counter api endpoint. Access the endpoint by entering the URL /api/v1/count-palindrome/:text"
+  'Palindrome counter api endpoint. Access the endpoint by entering the URL /api/v1/count-palindrome/:text'
 end
 
 # This endpoint is to return the value from the function count_palindrone
@@ -20,5 +22,5 @@ end
 # This endpoint is to return a message for it being a bad endpoint
 not_found do
   content_type :json
-  { error: true, message: "Bad Endpoint", answer: 0 }.to_json
+  { error: true, message: 'Bad Endpoint', answer: 0 }.to_json
 end
