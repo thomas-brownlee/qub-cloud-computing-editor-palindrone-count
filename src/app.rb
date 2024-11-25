@@ -1,8 +1,17 @@
 # frozen_string_literal: true
 
 require 'sinatra'
+require 'sinatra/cross_origin'
 require 'json'
 require_relative 'palindrome'
+
+configure do
+  enable :cross_origin
+end
+
+before do
+  response.headers['Access-Control-Allow-Origin'] = '*'
+end
 
 set :bind, '0.0.0.0'
 set :port, 5000
