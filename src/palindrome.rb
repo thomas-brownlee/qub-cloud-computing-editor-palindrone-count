@@ -31,10 +31,10 @@ def count_palindrome(text)
   end
 
   responce[:string] = if responce[:answer] >= 1
-                         'Responce contains palindromes'
-                       else
-                         'Responce doesnt contain a palindrome'
-                       end
+                        'Responce contains palindromes'
+                      else
+                        'Responce doesnt contain a palindrome'
+                      end
 
   responce
 end
