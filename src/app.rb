@@ -5,12 +5,20 @@ require_relative 'palindrome'
 set :bind, '0.0.0.0'
 set :port, 5000
 
+# An entry point with information for the user to connect to the correct location
 get '/' do
-  "Hello World"
+  "Palindrone counter api endpoint. Access the endpoint by entering the URL /api/v1/count-palindrome/:text"
 end
 
+# This endpoint is to return the value from the function count_palindrone
 get '/api/v1/count-palindrome/*' do
   text = prams[:splat].first.to_s
   content_type :json
   count_palindrone(text)
+end
+
+# This endpoint is to return a message for it being a bad endpoint
+not_found do
+  content_type :json
+  { error: true, message: "Bad Endpoint", answer: 0 }.to_json
 end
