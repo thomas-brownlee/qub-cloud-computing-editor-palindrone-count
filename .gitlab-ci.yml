@@ -47,7 +47,7 @@ unit-test:
   stage: testing
   image: $PIPE_VAR_TEST_IMAGE
   script:
-    - ruby test_my_function.rb
+    - ruby $CI_PROJECT_DIR/src/test_palidrone.rb
   allow_failure: false
 
 # Job runs to test the whole image before deployment
