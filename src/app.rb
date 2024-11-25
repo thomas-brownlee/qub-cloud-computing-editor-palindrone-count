@@ -7,6 +7,7 @@ require_relative 'palindrome'
 
 configure do
   enable :cross_origin
+  set :protection, except: :http_host
 end
 
 before do
