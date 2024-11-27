@@ -62,7 +62,6 @@ get '/api/v1/count-palindrome/*' do
   count_palindrome(text).to_json
 end
 
-
 # This endpoint is to return a message string for it being a bad endpoint
 not_found do
   content_type :json
