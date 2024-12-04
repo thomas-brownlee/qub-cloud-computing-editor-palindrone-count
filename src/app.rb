@@ -23,40 +23,17 @@ options '*' do
 end
 
 # An entry point with information for the user to connect to the correct location
-get '/' do
-  'Palindrome counter endpoint. </br> Access the endpoint /api/latest/ to get the latest function calls'
-end
 
-get '/api' do
-  'Palindrome counter api endpoint. </br> Access the endpoint /api/latest/ to get the latest function calls'
-end
 
-get '/api/v1' do
-  'Palindrome counter api endpoint. V1 endpoint'
-end
 
-get '/api/service' do
-  'Is an api endpoint for service calls.'
-end
-
-get '/api/service/health-check/' do
-  content_type :json
-  responce = { "responce": 'empty' }
+get '/api/service/ping' do
+  responce = { "status": 'active' }
   responce.to_json
 end
 
-get '/api/latest/' do
-  content_type :json
-  responce = {
-    "latest_function": '/api/v1/count-palindrome/',
-    "latest_text_input": '',
-    "latest_health_endpoint": '/api/health-check/'
-  }
-  responce.to_json
-end
 
 # This endpoint is to return the value from the function count_palindrome
-get '/api/v1/count-palindrome/*' do
+get '/api/count-palindrome' do
   text = params[:splat].first.to_s
   content_type :json
   count_palindrome(text).to_json
