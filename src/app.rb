@@ -28,7 +28,6 @@ get '/api/service/ping' do
   responce.to_json
 end
 
-
 # This endpoint is to return the value from the function count_palindrome
 get '/api/count-palindrome' do
   text = params[:splat].first.to_s
