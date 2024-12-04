@@ -13,13 +13,13 @@ def count_palindrome(text)
     answer: 0
   }
 
-  unless text.ascii_only?
-    responce[:string] = 'Responce contains non-ascii text'
+  if text.empty?
+    responce[:string] = 'Responce contains empty text'
     return responce
   end
 
-  if text.empty?
-    responce[:string] = 'Responce contains empty text'
+  unless text.ascii_only?
+    responce[:string] = 'Responce contains non-ascii text'
     return responce
   end
 
