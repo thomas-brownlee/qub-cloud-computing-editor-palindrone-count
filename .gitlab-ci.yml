@@ -47,11 +47,11 @@ unit-test:
   stage: testing
   image: $PIPE_VAR_TEST_IMAGE
   script:
-    - ruby $CI_PROJECT_DIR/src/test_palidrone.rb
+    - ruby $CI_PROJECT_DIR/src/unit_test.rb
   allow_failure: false
 
 # Job runs to test the whole image before deployment
-integration-test:
+end-to-end-test:
   stage: testing
   image: python:3.9  
   services:
