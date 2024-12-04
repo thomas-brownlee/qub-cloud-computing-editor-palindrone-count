@@ -47,7 +47,7 @@ unit-test:
   stage: testing
   image: $PIPE_VAR_TEST_IMAGE
   script:
-    - ruby $CI_PROJECT_DIR/test/unit_test.rb
+    - ruby $CI_PROJECT_DIR/tests/unit_test.rb
   allow_failure: false
 
 # Job runs to test the whole image before deployment
