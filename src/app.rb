@@ -8,7 +8,7 @@ require_relative 'palindrome'
 configure do
   enable :cross_origin
   set :protection, except: :http_host
-  set :bind, '127.0.0.1'
+  set :bind, '0.0.0.0'
   set :port, 80
 end
 
