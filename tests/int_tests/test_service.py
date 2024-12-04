@@ -8,8 +8,8 @@ test_url = os.getenv("JOB_VAR_TEST_URL", "http://127.0.0.1:80")
 class TestSpellChecker(unittest.TestCase):
     """Testing class for the unit tests"""
 
-    def test_count_palindrome_v1_valid_string(self):
-        url = f"{test_url}/api/v1/count-palindrome?text=hello_world hannah"
+    def test_count_palindrome_valid_string(self):
+        url = f"{test_url}/api/count-palindrome?text=hello_world hannah"
         response = requests.get(url)
 
         self.assertEqual(response.status_code, 200)
@@ -21,8 +21,8 @@ class TestSpellChecker(unittest.TestCase):
         self.assertEqual(json_data["answer"], 1)
 
 
-    def test_count_palindrome_v1_valid_string_no_fullstops(self):
-        url = f"{test_url}/api/v1/count-palindrome?text=hello_world"
+    def test_count_palindrome_valid_string_no_fullstops(self):
+        url = f"{test_url}/api/count-palindrome?text=hello_world"
         response = requests.get(url)
 
         self.assertEqual(response.status_code, 200)
@@ -34,8 +34,8 @@ class TestSpellChecker(unittest.TestCase):
         self.assertEqual(json_data["answer"], 0)
 
     
-    def test_count_palindrome_v1_non_ascii_value(self):
-        url = f"{test_url}/api/v1/count-palindrome?text=®"
+    def test_count_palindrome_non_ascii_value(self):
+        url = f"{test_url}/api/count-palindrome?text=®"
         response = requests.get(url)
 
         self.assertEqual(response.status_code, 200)
@@ -46,8 +46,8 @@ class TestSpellChecker(unittest.TestCase):
         self.assertEqual(json_data["string"], "Responce contains non-ascii text")
         self.assertEqual(json_data["answer"], 0)
 
-    def test_count_palindrome_v1_no_value_in_paramater(self):
-        url = f"{test_url}/api/v1/count-palindrome?text="
+    def test_count_palindrome_no_value_in_paramater(self):
+        url = f"{test_url}/api/count-palindrome?text="
         response = requests.get(url)
 
         self.assertEqual(response.status_code, 200)
