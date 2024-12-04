@@ -8,7 +8,7 @@ require_relative 'palindrome'
 configure do
   enable :cross_origin
   set :protection, except: :http_host
-  set :bind, '0.0.0.0'
+  set :bind, '127.0.0.1'
   set :port, 80
 end
 
@@ -23,14 +23,15 @@ options '*' do
 end
 
 # An entry point with information for the user to connect to the correct location
-get '/api/service/ping' do
+get '/api/count-palindrome/service/ping' do
   responce = { "status": 'active' }
   responce.to_json
 end
 
 # This endpoint is to return the value from the function count_palindrome
 get '/api/count-palindrome' do
-  text = params[:splat].first.to_s
+  text = params[:text]
+
   content_type :json
   count_palindrome(text).to_json
 end

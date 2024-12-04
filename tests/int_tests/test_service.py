@@ -9,7 +9,7 @@ class TestSpellChecker(unittest.TestCase):
     """Testing class for the unit tests"""
 
     def test_count_palindrome_v1_valid_string(self):
-        url = f"{test_url}/api/v1/count-palindrome/hello_world hannah"
+        url = f"{test_url}/api/v1/count-palindrome?text=hello_world hannah"
         response = requests.get(url)
 
         self.assertEqual(response.status_code, 200)
@@ -22,7 +22,7 @@ class TestSpellChecker(unittest.TestCase):
 
 
     def test_count_palindrome_v1_valid_string_no_fullstops(self):
-        url = f"{test_url}/api/v1/count-palindrome/hello_world"
+        url = f"{test_url}/api/v1/count-palindrome?text=hello_world"
         response = requests.get(url)
 
         self.assertEqual(response.status_code, 200)
@@ -35,7 +35,7 @@ class TestSpellChecker(unittest.TestCase):
 
     
     def test_count_palindrome_v1_non_ascii_value(self):
-        url = f"{test_url}/api/v1/count-palindrome/®"
+        url = f"{test_url}/api/v1/count-palindrome?text=®"
         response = requests.get(url)
 
         self.assertEqual(response.status_code, 200)
@@ -47,7 +47,7 @@ class TestSpellChecker(unittest.TestCase):
         self.assertEqual(json_data["answer"], 0)
 
     def test_count_palindrome_v1_no_value_in_paramater(self):
-        url = f"{test_url}/api/v1/count-palindrome/"
+        url = f"{test_url}/api/v1/count-palindrome?text="
         response = requests.get(url)
 
         self.assertEqual(response.status_code, 200)
@@ -61,7 +61,7 @@ class TestSpellChecker(unittest.TestCase):
 
 
     def test_ping_endpoint_works(self):
-        url = f"{test_url}/api/service/ping"
+        url = f"{test_url}/api/count-palindrome/service/ping"
         response = requests.get(url)
 
         self.assertEqual(response.status_code, 200)
