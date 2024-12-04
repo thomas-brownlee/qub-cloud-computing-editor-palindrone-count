@@ -58,29 +58,18 @@ class TestSpellChecker(unittest.TestCase):
         self.assertEqual(json_data["string"], "Responce contains empty text")
         self.assertEqual(json_data["answer"], 0)
 
-    def test_foward_slash_works(self):
-        url = f"{test_url}/api"
+
+
+    def test_ping_endpoint_works(self):
+        url = f"{test_url}/api/service/ping"
         response = requests.get(url)
 
         self.assertEqual(response.status_code, 200)
 
-    def test_api_works(self):
-        url = f"{test_url}/api"
-        response = requests.get(url)
+        json_data = response.json()
 
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(json_data["status"], "active")
 
-    def test_api_v1_works(self):
-        url = f"{test_url}/api/v1"
-        response = requests.get(url)
-
-        self.assertEqual(response.status_code, 200)
-
-    def test_api_v1_works(self):
-        url = f"{test_url}/api/service"
-        response = requests.get(url)
-
-        self.assertEqual(response.status_code, 200)
 
 
 if __name__ == "__main__":

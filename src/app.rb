@@ -23,9 +23,6 @@ options '*' do
 end
 
 # An entry point with information for the user to connect to the correct location
-
-
-
 get '/api/service/ping' do
   responce = { "status": 'active' }
   responce.to_json
