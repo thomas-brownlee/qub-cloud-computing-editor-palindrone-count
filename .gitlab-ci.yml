@@ -50,6 +50,14 @@ unit-test:
     - ruby $CI_PROJECT_DIR/tests/unit_test.rb
   allow_failure: false
 
+# Job runs integration testing
+integration-test:
+  stage: testing
+  image: $PIPE_VAR_TEST_IMAGE
+  script:
+    - ruby $CI_PROJECT_DIR/tests/integration_test.rb
+  allow_failure: false
+
 # Job runs to test the whole image before deployment
 end-to-end-test:
   stage: testing
@@ -59,7 +67,7 @@ end-to-end-test:
       alias: palidrone-counter
   variables:
     JOB_VAR_TEST_URL: "http://palidrone-counter:80"
-    JOB_VAR_INT_TEST_FOLDER: "$CI_PROJECT_DIR/tests/int_tests"
+    JOB_VAR_INT_TEST_FOLDER: "$CI_PROJECT_DIR/end_to_end_tests"
   before_script:
    - pip install -r $JOB_VAR_INT_TEST_FOLDER/requirements.txt
   script:

@@ -17,7 +17,7 @@ before do
 end
 
 options '*' do
-  headers 'Access-Control-Allow-Methods' => 'GET, POST, PUT, DELETE, OPTIONS',
+  headers 'Access-Control-Allow-Methods' => 'GET',
           'Access-Control-Allow-Headers' => 'Content-Type, Authorization, X-Requested-With'
   status 200
 end
@@ -32,6 +32,7 @@ end
 get '/api/count-palindrome' do
   text = params[:text]
 
+  text = '' if text.nil? || text.empty?
   content_type :json
   count_palindrome(text).to_json
 end
