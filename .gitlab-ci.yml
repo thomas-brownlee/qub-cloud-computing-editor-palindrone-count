@@ -50,7 +50,7 @@ unit-test:
     - ruby $CI_PROJECT_DIR/tests/unit_test.rb
   allow_failure: false
 
-# Job runs unit testing
+# Job runs integration testing
 integration-test:
   stage: testing
   image: $PIPE_VAR_TEST_IMAGE
