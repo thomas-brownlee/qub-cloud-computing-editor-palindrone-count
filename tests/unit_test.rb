@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'minitest/autorun'
-require_relative 'palindrome'
+require_relative '../src/palindrome'
 
 # TestPalindromeFunction is a test suite for palindrome-related functions.
 class TestPalindromeFunctions < Minitest::Test

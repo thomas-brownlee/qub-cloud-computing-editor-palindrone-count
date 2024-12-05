@@ -17,47 +17,22 @@ before do
 end
 
 options '*' do
-  headers 'Access-Control-Allow-Methods' => 'GET, POST, PUT, DELETE, OPTIONS',
+  headers 'Access-Control-Allow-Methods' => 'GET',
           'Access-Control-Allow-Headers' => 'Content-Type, Authorization, X-Requested-With'
   status 200
 end
 
 # An entry point with information for the user to connect to the correct location
-get '/' do
-  'Palindrome counter endpoint. </br> Access the endpoint /api/latest/ to get the latest function calls'
-end
-
-get '/api' do
-  'Palindrome counter api endpoint. </br> Access the endpoint /api/latest/ to get the latest function calls'
-end
-
-get '/api/v1' do
-  'Palindrome counter api endpoint. V1 endpoint'
-end
-
-get '/api/service' do
-  'Is an api endpoint for service calls.'
-end
-
-get '/api/service/health-check/' do
-  content_type :json
-  responce = { "responce": 'empty' }
-  responce.to_json
-end
-
-get '/api/latest/' do
-  content_type :json
-  responce = {
-    "latest_function": '/api/v1/count-palindrome/',
-    "latest_text_input": '',
-    "latest_health_endpoint": '/api/health-check/'
-  }
+get '/api/count-palindrome/service/ping' do
+  responce = { "status": 'active' }
   responce.to_json
 end
 
 # This endpoint is to return the value from the function count_palindrome
-get '/api/v1/count-palindrome/*' do
-  text = params[:splat].first.to_s
+get '/api/count-palindrome' do
+  text = params[:text]
+
+  text = '' if text.nil? || text.empty?
   content_type :json
   count_palindrome(text).to_json
 end
